@@ -34,6 +34,10 @@ VIAddVersionKey "LegalCopyright"  "Copyright (c) 2026 ACNA Audio"
 !define MUI_ABORTWARNING
 !define MUI_FINISHPAGE_RUN "$INSTDIR\${PRODUCT_EXE}"
 !define MUI_FINISHPAGE_RUN_TEXT "Launch ${PRODUCT_NAME}"
+Icon "..\Assets\acna-audio.ico"
+!define MUI_WELCOMEFINISHPAGE_BITMAP "..\Assets\acna-wizard.bmp"
+!define MUI_HEADERIMAGE
+!define MUI_HEADERIMAGE_BITMAP "..\Assets\acna-header.bmp"
 !insertmacro MUI_PAGE_WELCOME
 !insertmacro MUI_PAGE_DIRECTORY
 !insertmacro MUI_PAGE_INSTFILES
@@ -97,3 +101,4 @@ Section "Uninstall"
 
   DeleteRegKey HKLM "${UNINSTALL_KEY}"
 SectionEnd
+

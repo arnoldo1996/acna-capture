@@ -1,18 +1,19 @@
-#pragma once
+﻿#pragma once
 
 #include <juce_gui_basics/juce_gui_basics.h>
+#include "AcnaBrandTheme.h"
 
 namespace acna::theme
 {
-inline const juce::Colour background     { 0xff090c0f };
-inline const juce::Colour panel          { 0xff11161b };
-inline const juce::Colour panelRaised    { 0xff182028 };
-inline const juce::Colour panelDeep      { 0xff0c1014 };
-inline const juce::Colour grid           { 0xff232c34 };
-inline const juce::Colour gridBright     { 0xff34414c };
-inline const juce::Colour text           { 0xffe7e3d8 };
-inline const juce::Colour textMuted      { 0xff7d8992 };
-inline const juce::Colour textDim        { 0xff53606a };
+inline  juce::Colour background     { 0xff090c0f };
+inline  juce::Colour panel          { 0xff11161b };
+inline  juce::Colour panelRaised    { 0xff182028 };
+inline  juce::Colour panelDeep      { 0xff0c1014 };
+inline  juce::Colour grid           { 0xff232c34 };
+inline  juce::Colour gridBright     { 0xff34414c };
+inline  juce::Colour text           { 0xffe7e3d8 };
+inline  juce::Colour textMuted      { 0xff7d8992 };
+inline  juce::Colour textDim        { 0xff53606a };
 inline const juce::Colour accent         { 0xffc7f36b };
 inline const juce::Colour accentSoft     { 0xff8fae4d };
 inline const juce::Colour amber          { 0xffe3b26b };
@@ -83,4 +84,29 @@ public:
                             const juce::Drawable* icon,
                             const juce::Colour* textColour) override;
 };
+
+inline void refreshBrandPalette()
+{
+    const auto& p = acna::brandtheme::palette();
+    acna::theme::background = p.background;
+    acna::theme::panel = p.surface;
+    acna::theme::panelRaised = p.surfaceAlt;
+    acna::theme::panelDeep = p.backgroundAlt;
+    acna::theme::grid = p.border;
+    acna::theme::gridBright = p.borderStrong;
+    acna::theme::text = p.text;
+    acna::theme::textMuted = p.textMuted;
+    acna::theme::textDim = p.textFaint;
+}
+
+inline struct BrandThemeInit
+{
+    BrandThemeInit()
+    {
+        acna::brandtheme::initProduct (acna::brandtheme::Product::Capture);
+        refreshBrandPalette();
+        acna::brandtheme::addListener ([] { refreshBrandPalette(); });
+    }
+} brandThemeInit;
 } // namespace acna
+

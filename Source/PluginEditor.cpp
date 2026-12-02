@@ -1,4 +1,8 @@
-#include "PluginEditor.h"
+﻿#include "PluginEditor.h"
+
+#include "AcnaBrand.h"
+#include "AcnaBrandTheme.h"
+#include "AcnaUserPaths.h"
 
 #include <cmath>
 
@@ -39,9 +43,8 @@ void ACNACaptureAudioProcessorEditor::Chrome::paint (juce::Graphics& g)
     g.fillRect (0, 0, getWidth(), 132);
 
     // Header identity
-    g.setFont (theme::displayFont (8.5f, true));
-    g.setColour (accent);
-    g.drawFittedText ("ACNA", 20, 12, 120, 14, juce::Justification::centredLeft, 1);
+    acna::brand::drawMark (g, juce::Rectangle<float> (20.0f, 8.0f, 12.0f, 12.0f),
+                           text, accent);
 
     g.setFont (theme::displayFont (28.0f, true));
     g.setColour (text);
@@ -730,6 +733,16 @@ void ACNACaptureAudioProcessorEditor::updateLabels()
     footerMessage.setText (transientMessage, juce::dontSendNotification);
 }
 
+bool ACNACaptureAudioProcessorEditor::keyPressed (const juce::KeyPress& key)
+{
+    if (acna::brandtheme::handleThemeKey (key))
+    {
+        repaint();
+        return true;
+    }
+    return false;
+}
+
 void ACNACaptureAudioProcessorEditor::paint (juce::Graphics& g)
 {
     g.fillAll (theme::background);
@@ -737,7 +750,7 @@ void ACNACaptureAudioProcessorEditor::paint (juce::Graphics& g)
 
 void ACNACaptureAudioProcessorEditor::exportClicked()
 {
-    const auto defaultFile = juce::File::getSpecialLocation (juce::File::userDocumentsDirectory)
+    const auto defaultFile = acna::userpaths::exports ("CAPTURE")
                                  .getChildFile ("ACNA_CAPTURE_"
                                                 + juce::Time::getCurrentTime().formatted ("%Y%m%d_%H%M%S")
                                                 + ".wav");
@@ -786,4 +799,5 @@ void ACNACaptureAudioProcessorEditor::exportClicked()
     });
 }
 } // namespace acna
+
 
